@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatLongDate, getReadingTime } from "@lib/content";
+import ExternalLink from "./ExternalLink.astro";
+import TagList from "./TagList.astro";
+
+interface Props {
+  article: CollectionEntry<"writing">;
+}
+
+const { article } = Astro.props;
+const readingTime = getReadingTime(article.body);
+---
+
+<div class="grid" aria-label="Article metadata">
+  <p class="meta-row">
+    <span>{formatLongDate(article.data.publicationDate)} · {readingTime}</span>
+    {
+      article.data.updatedDate && (
+        <span>Updated {formatLongDate(article.data.updatedDate)}</span>
+      )
+    }
+  </p>
+  {
+    (article.data.repositoryUrl ||
+      article.data.installationUrl ||
+      article.data.projectStatusUrl) && (
+      <nav class="text-links article-links" aria-label="Article links">
+        {article.data.repositoryUrl && (
+          <ExternalLink href={article.data.repositoryUrl}>
+            Source code
+          </ExternalLink>
+        )}
+        {article.data.installationUrl && (
+          <ExternalLink href={article.data.installationUrl}>
+            Installation
+          </ExternalLink>
+        )}
+        {article.data.projectStatusUrl && (
+          <ExternalLink href={article.data.projectStatusUrl}>
+            Project status
+          </ExternalLink>
+        )}
+      </nav>
+    )
+  }
+  <TagList tags={article.data.tags} />
+</div>

@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "@lib/content";
+
+interface Props {
+  program: CollectionEntry<"research">;
+}
+
+const { program } = Astro.props;
+---
+
+<article class="entry research-entry research-entry-compact">
+  <div class="entry-main">
+    <p class="entry-date">
+      {program.data.status}
+      {
+        program.data.updatedDate && (
+          <span> · Updated {formatDate(program.data.updatedDate)}</span>
+        )
+      }
+    </p>
+    <h3 class="entry-title">
+      <a href={`/research/${program.id}/`}>{program.data.title}</a>
+    </h3>
+    <p class="entry-summary">{program.data.summary}</p>
+    <p class="section-link">
+      <a href={`/research/${program.id}/`}>View research plan &rarr;</a>
+    </p>
+  </div>
+</article>

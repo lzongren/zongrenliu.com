@@ -1,0 +1,29 @@
+---
+import { projects } from "@data/projects";
+import { siteConfig } from "@data/site";
+import { getPublishedArticles } from "@lib/content";
+import Navigation, { type NavItem } from "./Navigation.astro";
+import ThemeControl from "./ThemeControl.astro";
+
+const hasPublishedWriting = (await getPublishedArticles()).length > 0;
+const hasProjects = projects.length > 0;
+const navItems: NavItem[] = [
+  ...(hasPublishedWriting ? [{ label: "Writing", href: "/writing/" }] : []),
+  { label: "Research", href: "/research/" },
+  ...(hasProjects ? [{ label: "Projects", href: "/projects/" }] : []),
+  { label: "About", href: "/about/" },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${siteConfig.name} home`}>
+      <span class="brand-mark" aria-hidden="true">ZL</span>
+      <span>{siteConfig.name}</span>
+    </a>
+    <div class="header-actions">
+      <Navigation items={navItems} currentPath={Astro.url.pathname} />
+      <ThemeControl />
+    </div>
+  </div>
+</header>

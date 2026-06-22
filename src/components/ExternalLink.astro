@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href } = Astro.props;
+const isExternal = /^https?:\/\//.test(href);
+const className = [Astro.props.class, isExternal ? "external-link" : ""]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<a
+  href={href}
+  class={className || undefined}
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noreferrer" : undefined}
+>
+  <slot />
+</a>

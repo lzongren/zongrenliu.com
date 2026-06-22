@@ -1,0 +1,182 @@
+---
+import ExternalLink from "@components/ExternalLink.astro";
+import TagList from "@components/TagList.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { formatDate, getResearchPrograms } from "@lib/content";
+import { render } from "astro:content";
+
+export async function getStaticPaths() {
+  const programs = await getResearchPrograms();
+
+  return programs.map((program) => ({
+    params: { slug: program.id },
+    props: { program },
+  }));
+}
+
+const { program } = Astro.props;
+const { Content } = await render(program);
+---
+
+<BaseLayout
+  title={program.data.title}
+  description={program.data.summary}
+  canonicalPath={`/research/${program.id}/`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Research Program</p>
+      <h1 class="page-title">{program.data.title}</h1>
+      <p class="page-lede">{program.data.summary}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-grid">
+      <aside class="detail-aside" aria-label="Research metadata">
+        <dl>
+          <div>
+            <dt>Status</dt>
+            <dd><span class="status">{program.data.status}</span></dd>
+          </div>
+          <div>
+            <dt>Topic</dt>
+            <dd>{program.data.topic}</dd>
+          </div>
+          {
+            program.data.startDate && (
+              <div>
+                <dt>Started</dt>
+                <dd>{formatDate(program.data.startDate)}</dd>
+              </div>
+            )
+          }
+          {
+            program.data.updatedDate && (
+              <div>
+                <dt>Last updated</dt>
+                <dd>{formatDate(program.data.updatedDate)}</dd>
+              </div>
+            )
+          }
+          {
+            program.data.tags.length > 0 && (
+              <div>
+                <dt>Tags</dt>
+                <dd>
+                  <TagList tags={program.data.tags} />
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </aside>
+
+      <div>
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          program.data.focus.length > 0 && (
+            <section class="detail-section" aria-labelledby="focus">
+              <h2 id="focus">Focus</h2>
+              <ul>
+                {program.data.focus.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          program.data.researchQuestions.length > 0 && (
+            <section class="detail-section" aria-labelledby="questions">
+              <h2 id="questions">Research Questions</h2>
+              <ul>
+                {program.data.researchQuestions.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          program.data.methodology.length > 0 && (
+            <section class="detail-section" aria-labelledby="methodology">
+              <h2 id="methodology">Methodology</h2>
+              <ul>
+                {program.data.methodology.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          program.data.results.length > 0 && (
+            <section class="detail-section" aria-labelledby="results">
+              <h2 id="results">Results</h2>
+              <ul>
+                {program.data.results.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          program.data.limitations.length > 0 && (
+            <section class="detail-section" aria-labelledby="limitations">
+              <h2 id="limitations">Limitations</h2>
+              <ul>
+                {program.data.limitations.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          (program.data.relatedCodeRepository ||
+            program.data.dataset ||
+            program.data.interactiveDemo ||
+            program.data.citation) && (
+            <section class="detail-section" aria-labelledby="references">
+              <h2 id="references">References</h2>
+              <ul>
+                {program.data.relatedCodeRepository && (
+                  <li>
+                    <ExternalLink href={program.data.relatedCodeRepository}>
+                      Code repository
+                    </ExternalLink>
+                  </li>
+                )}
+                {program.data.dataset && (
+                  <li>
+                    <ExternalLink href={program.data.dataset}>
+                      Dataset
+                    </ExternalLink>
+                  </li>
+                )}
+                {program.data.interactiveDemo && (
+                  <li>
+                    <ExternalLink href={program.data.interactiveDemo}>
+                      Interactive demo
+                    </ExternalLink>
+                  </li>
+                )}
+                {program.data.citation && <li>{program.data.citation}</li>}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

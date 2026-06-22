@@ -1,0 +1,34 @@
+---
+import ResearchCard from "@components/ResearchCard.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getResearchPrograms } from "@lib/content";
+
+const programs = await getResearchPrograms();
+---
+
+<BaseLayout
+  title="Research"
+  description="Research programs and reports on reliable AI agents, open-weight model evaluation, and developer systems."
+  canonicalPath="/research/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Research</p>
+      <h1 class="page-title">Programs and Reports</h1>
+      <p class="page-lede">
+        Ongoing and future research work, with enough structure to publish
+        methods, results, limitations, code, datasets, demos, and citation
+        metadata when they exist.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="research-programs">
+    <div class="container">
+      <h2 id="research-programs" class="section-title">Research Index</h2>
+      <div class="entry-list">
+        {programs.map((program) => <ResearchCard program={program} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

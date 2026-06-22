@@ -1,0 +1,37 @@
+---
+import ProjectCard from "@components/ProjectCard.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { projects } from "@data/projects";
+---
+
+<BaseLayout
+  title="Projects"
+  description="Verified project entries for Zongren Liu, backed by a typed data source."
+  canonicalPath="/projects/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Projects</p>
+      <h1 class="page-title">Selected Systems</h1>
+      <p class="page-lede">
+        Project entries render only when there is real supporting information,
+        such as a repository, demo, documentation page, or confirmed summary.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="project-list">
+    <div class="container">
+      <h2 id="project-list" class="section-title">Project Index</h2>
+      {
+        projects.length > 0 && (
+          <div class="entry-list">
+            {projects.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

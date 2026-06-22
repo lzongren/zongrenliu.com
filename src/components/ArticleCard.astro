@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, getReadingTime } from "@lib/content";
+import TagList from "./TagList.astro";
+
+interface Props {
+  article: CollectionEntry<"writing">;
+}
+
+const { article } = Astro.props;
+---
+
+<article class="entry">
+  <div class="entry-date">{formatDate(article.data.publicationDate)}</div>
+  <div class="entry-main">
+    <h3 class="entry-title">
+      <a href={`/writing/${article.id}/`}>{article.data.title}</a>
+    </h3>
+    <p class="entry-summary">{article.data.description}</p>
+    <p class="meta-row">
+      <span>{getReadingTime(article.body)}</span>
+      {article.data.series && <span>{article.data.series}</span>}
+    </p>
+    <TagList tags={article.data.tags} />
+  </div>
+</article>

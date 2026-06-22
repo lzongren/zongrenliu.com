@@ -1,0 +1,42 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { siteConfig } from "@data/site";
+
+const configuredProfileLinks = siteConfig.profileLinks.filter(
+  (link) => link.href,
+);
+---
+
+<BaseLayout
+  title="About"
+  description="About Zongren Liu's work on reliable AI agents, developer systems, local/open-weight AI evaluation, and practical AI infrastructure."
+  canonicalPath="/about/"
+>
+  <article class="article-shell">
+    <div class="container narrow">
+      <header class="article-header">
+        <h1 class="article-title">About</h1>
+      </header>
+
+      <div class="prose">
+        {siteConfig.biography.map((paragraph) => <p>{paragraph}</p>)}
+        <p
+          set:html={`${siteConfig.currentProject.prefix}<a href="${siteConfig.currentProject.href}"><strong>${siteConfig.currentProject.title}</strong></a>${siteConfig.currentProject.suffix}`}
+        />
+      </div>
+
+      {
+        configuredProfileLinks.length > 0 && (
+          <section class="detail-section" aria-labelledby="elsewhere">
+            <h2 id="elsewhere">Elsewhere</h2>
+            <nav class="text-links" aria-label="Profile and contact links">
+              {configuredProfileLinks.map((link) => (
+                <a href={link.href}>{link.label}</a>
+              ))}
+            </nav>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

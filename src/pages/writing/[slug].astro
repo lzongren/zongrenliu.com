@@ -1,0 +1,82 @@
+---
+import ArticleMeta from "@components/ArticleMeta.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { productionImage, siteConfig } from "@data/site";
+import { absoluteUrl, getPublishedArticles } from "@lib/content";
+import { articleJsonLd } from "@lib/metadata";
+import { render } from "astro:content";
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+
+  return articles.map((article, index) => ({
+    params: { slug: article.id },
+    props: {
+      article,
+      newer: articles[index - 1],
+      older: articles[index + 1],
+    },
+  }));
+}
+
+const { article, newer, older } = Astro.props;
+const { Content } = await render(article);
+const canonicalPath = `/writing/${article.id}/`;
+const canonicalUrl =
+  article.data.canonicalUrl ?? absoluteUrl(canonicalPath, siteConfig.origin);
+const image = article.data.coverImage ?? productionImage;
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  canonicalPath={canonicalPath}
+  canonicalUrl={canonicalUrl}
+  image={image}
+  type="article"
+  jsonLd={articleJsonLd({
+    title: article.data.title,
+    description: article.data.description,
+    publicationDate: article.data.publicationDate,
+    updatedDate: article.data.updatedDate,
+    canonicalUrl,
+    image,
+  })}
+>
+  <article class="article-shell">
+    <div class="container">
+      <a class="back-link" href="/writing/">Back to Writing</a>
+      <header class="article-header">
+        <p class="eyebrow">Article</p>
+        <h1 class="article-title">{article.data.title}</h1>
+        <p class="article-description">{article.data.description}</p>
+        <ArticleMeta article={article} />
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+      {
+        (newer || older) && (
+          <nav class="article-nav" aria-label="Article navigation">
+            {newer ? (
+              <a href={`/writing/${newer.id}/`}>
+                <span>Newer</span>
+                <strong>{newer.data.title}</strong>
+              </a>
+            ) : (
+              <span />
+            )}
+            {older ? (
+              <a href={`/writing/${older.id}/`}>
+                <span>Older</span>
+                <strong>{older.data.title}</strong>
+              </a>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import ArticleCard from "@components/ArticleCard.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getPublishedArticles } from "@lib/content";
+
+const articles = await getPublishedArticles();
+---
+
+<BaseLayout
+  title="Writing"
+  description="Technical writing on reliable AI agents, developer systems, open-weight evaluation, and practical AI infrastructure."
+  canonicalPath="/writing/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Writing</p>
+      <h1 class="page-title">Technical Articles</h1>
+      <p class="page-lede">
+        A Markdown publishing system for finished technical writing. Drafts and
+        examples stay out of the production index.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="articles">
+    <div class="container">
+      <h2 id="articles" class="section-title">Published Articles</h2>
+      {
+        articles.length > 0 && (
+          <div class="entry-list">
+            {articles.map((article) => (
+              <ArticleCard article={article} />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

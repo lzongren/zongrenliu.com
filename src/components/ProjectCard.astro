@@ -1,0 +1,39 @@
+---
+import type { Project } from "@data/projects";
+import ExternalLink from "./ExternalLink.astro";
+import TagList from "./TagList.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="entry">
+  <div class="entry-date">{project.status}</div>
+  <div class="entry-main">
+    <h3 class="entry-title">{project.name}</h3>
+    <p class="entry-summary">{project.summary}</p>
+    <TagList tags={project.technologies} />
+    <div class="entry-links">
+      {
+        project.repositoryUrl && (
+          <ExternalLink href={project.repositoryUrl}>Repository</ExternalLink>
+        )
+      }
+      {
+        project.demoUrl && (
+          <ExternalLink href={project.demoUrl}>Demo</ExternalLink>
+        )
+      }
+      {
+        project.documentationUrl && (
+          <ExternalLink href={project.documentationUrl}>
+            Documentation
+          </ExternalLink>
+        )
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Not Found"
+  description="The requested page could not be found."
+  canonicalPath="/404/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1 class="page-title">Page Not Found</h1>
+      <p class="page-lede">
+        This route is not part of the site. The research and writing indexes are
+        the best starting points.
+      </p>
+      <div class="button-row">
+        <a class="button primary" href="/">Home</a>
+        <a class="button" href="/research/">Research</a>
+        <a class="button" href="/writing/">Writing</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

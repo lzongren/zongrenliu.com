@@ -1,0 +1,16 @@
+---
+import { siteConfig } from "@data/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      &copy; {new Date().getUTCFullYear()}
+      {siteConfig.name}
+    </p>
+    <div class="footer-links" aria-label="Footer links">
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </div>
+  </div>
+</footer>

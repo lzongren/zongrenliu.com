@@ -1,0 +1,57 @@
+---
+import { productionImage, siteConfig } from "@data/site";
+import { absoluteUrl } from "@lib/content";
+import { pageTitle } from "@lib/metadata";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  canonicalUrl?: string;
+  image?: string;
+  type?: "website" | "article";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  canonicalPath = Astro.url.pathname,
+  canonicalUrl: explicitCanonicalUrl,
+  image = productionImage,
+  type = "website",
+  jsonLd,
+} = Astro.props;
+
+const metadataTitle = pageTitle(title);
+const canonicalUrl =
+  explicitCanonicalUrl ?? absoluteUrl(canonicalPath, siteConfig.origin);
+const imageUrl = absoluteUrl(image, siteConfig.origin);
+const jsonLdPayload = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+---
+
+<title>{metadataTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:title" content={metadataTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={metadataTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{
+  jsonLdPayload.map((payload) => (
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(payload)}
+    />
+  ))
+}

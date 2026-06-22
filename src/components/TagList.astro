@@ -1,0 +1,23 @@
+---
+interface Props {
+  tags: string[];
+  prefixed?: boolean;
+}
+
+const { tags, prefixed = false } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul
+      class:list={["tag-list", prefixed && "tag-list-prefixed"]}
+      aria-label="Tags"
+    >
+      {tags.map((tag) => (
+        <li>
+          <span class="tag">{tag}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}

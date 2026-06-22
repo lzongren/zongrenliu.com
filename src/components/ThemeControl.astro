@@ -1,0 +1,47 @@
+<label class="theme-menu">
+  <span class="sr-only">Color theme</span>
+  <select class="theme-control" data-theme-select aria-label="Color theme">
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label>
+
+<script>
+  const themeSelects = document.querySelectorAll<HTMLSelectElement>(
+    "[data-theme-select]",
+  );
+
+  type ThemeChoice = "system" | "light" | "dark";
+
+  function isThemeChoice(value: string | null): value is ThemeChoice {
+    return value === "system" || value === "light" || value === "dark";
+  }
+
+  function getStoredTheme(): ThemeChoice {
+    const stored = window.localStorage.getItem("theme");
+    return isThemeChoice(stored) ? stored : "system";
+  }
+
+  function applyTheme(theme: ThemeChoice) {
+    if (theme === "system") {
+      document.documentElement.removeAttribute("data-theme");
+      window.localStorage.removeItem("theme");
+    } else {
+      document.documentElement.dataset.theme = theme;
+      window.localStorage.setItem("theme", theme);
+    }
+
+    themeSelects.forEach((select) => {
+      select.value = theme;
+    });
+  }
+
+  themeSelects.forEach((select) => {
+    select.addEventListener("change", () => {
+      applyTheme(isThemeChoice(select.value) ? select.value : "system");
+    });
+  });
+
+  applyTheme(getStoredTheme());
+</script>
